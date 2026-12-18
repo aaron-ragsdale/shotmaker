@@ -1,59 +1,67 @@
-# ShotMaker POV Arcade
+# ShotLab: Browser Pose Basketball
 
-ShotMaker POV Arcade is a webcam-controlled basketball shooting game hosted on GitHub Pages. It uses MediaPipe Pose Landmarker Lite for upper-body motion and an optional MediaPipe Hand Landmarker for wrist and palm/MCP tracking. A front-facing hoop and synchronized side-view trajectory show the same simulated basketball.
+ShotLab is a camera-controlled basketball shooting simulator hosted on GitHub Pages. It uses MediaPipe Pose Landmarker Lite to estimate a basketball shot from the shoulder, elbow, and wrist. Choose Classic for 2D play or 3D for a full court with three camera angles and rigid-body physics. No controller, API key, or backend is required.
 
-## Play
+## Play on GitHub Pages
 
-Open https://aaron-ragsdale.github.io/shotmaker/ in Chrome or Safari and grant camera permission.
+1. Open https://aaron-ragsdale.github.io/shotmaker/ in Chrome or Safari.
+2. Pick a **mode** (Classic or 3D), a **view** (Side or Behind in Classic; First person, Behind or Side in 3D) and a **look** (Arcade or Realistic) with the switches in the header. Your choices are remembered. Side view shows the shooter from the side. Behind view is first person: you look at the hoop over the ball. The court is drawn in true perspective, with the painted key, free-throw circle and 3-point line fanning out toward you and the hoop high above eye level. The arms stay big and close to you and get tall, like a real shot-cam. The ball is gathered to a set point in your shooting hand with your guide hand at its side. Both arms rise with the ball: your shooting hand ends up high with the ball resting above it, off to your shooting side, and your guide hand stays up beside it, open. At the top your wrist pushes forward (the hand tips away and the fingers hang over in a gooseneck) as the ball leaves your fingertips and arcs down to the hoop, which stays visible between your arms.
+3. Press **Enable camera** and allow camera access. Stand 4 to 8 feet back so your shoulder, elbow, and wrist stay visible in the camera inset.
+4. Bend your elbow a little to load the shot (the camera inset border turns amber and a ring appears around the ball), then lift your wrist and extend. A short upward motion is enough; you do not need a perfect snap.
+5. Open **Setup** to change shooting arm, release sensitivity, **shot strength**, difficulty (Arcade or Form challenge), tracking speed (Standard for Mac, Smooth for iPad), processor (GPU or CPU), the target arc, and sound. Tracking speed and processor apply the next time you enable the camera.
+6. Track makes, accuracy, and streak on the scoreboard. Download session data as CSV from **Setup**. Use **Demo shot** to test the court without your camera.
 
-1. Select **Standard (Mac)** or **Smooth (iPad)** and GPU/CPU before enabling the camera.
-2. Enable the camera. The app loads the pose model and, if **Hand tracking** is checked, also attempts to load the hand model. If hands aren't available, pose wrists are used automatically.
-3. Select your right or left shooting arm. Keep the full shoulder, elbow, wrist, and hand in view.
-4. Bend your elbow slightly, then extend your arm and move your wrist upward. The detector allows a brief window for the release gesture, so a shallow bend still launches a shot. A deeper bend provides more distance.
-5. Watch the **Aim** readout before releasing. Moving the hand/forearm sideways shifts the ball left or right. The first-person court visibly shows the sideways flight.
-6. Start in **Arcade (gentle aim)** for forgiving side accuracy, then switch to **Form challenge (strong aim)** for larger left/right effects.
-7. Graze the rim and the ball rebounds outward. Clean shots pass through. Download the CSV to examine shot metrics.
+In Behind view, point your arm slightly left or right of the hoop to steer the shot. The ring on the backboard shows where the ball will cross it, and turns green when it is lined up. The Aim meter under the camera shows the same thing.
 
-## Movement recognition
+Click the camera inset to enlarge it while you get into position. **Full screen** hides everything except the court and controls.
 
-- The shooting-side shoulder, elbow, and wrist (pose landmarks) establish the arm angle and load/extension gesture.
-- When enabled and visible, the **Hand Landmarker** refines hand position using the wrist (landmark 0) and middle-finger MCP joint (landmark 9). The app chooses the detected hand nearest the selected pose wrist.
-- Shoulder/elbow alignment and lateral palm movement estimate left/right aim. The camera feed is mirrored, so the mapping is inverted to match the player's on-screen direction.
-- **Both difficulty modes support lateral aim.** Arcade scales it down; Form challenge strengthens it. A live readout shows the aim direction and pixel offset, and an in-game AIM indicator reflects it.
-- The shot speed is calibrated to hoop distance and release angle. Elbow-bend depth changes the range, and the wrist flick has a modest effect.
-- The front-facing court and side trajectory use one simulated ball with shared longitudinal and sideways motion.
+## 3D mode
 
-## Rim bounce and scoring
+The **3D** switch in the header turns the game into a Three.js court with Rapier physics. Both modes use the same camera input, shot trigger, power, aim and coaching. In 3D, the shooting elbow tucks under the ball as the wrist loads. The guide hand opens away from the ball before release. The ball rolls toward the fingertips and the wrist folds into a held follow-through. The animation mirrors for left-handed shooters.
 
-- On descending through rim height, a centered shot within the clean scoring zone is counted as made.
-- Shots near the rim edge collide and rebound upward/away, with sideways ricochet when appropriate. They are recorded as misses once they fall away.
-- Shots outside the rim area miss without a bounce. These are intentionally stylized arcade collisions, not a full 3D ball-and-ring rigid-body solver.
+Use **Demo shot** in First person to see the hand placement, then try Side to see the elbow and wrist timing. The game animates the fingers from the shot phase. It does not replay individual finger movements from the webcam.
 
-## CSV data
+- **Same shot, real physics.** 100% power at 55° is still a perfect shot from any distance (the game solves the launch speed for the distance you are shooting from). Angle and power move the range independently, and aim steers left and right, just as in Classic.
+- **Rim and backboard.** The rim is a ring of collision spheres, the backboard is a solid slab, and the ball has backspin. Rim-outs, rattle-ins and bank shots come from the physics rather than a script. The result labels (Swish, Bucket, Bank shot, Rattles in, Rim out, So close, Short, Long, Wide left/right, Air ball) are read from what the ball actually did.
+- **Hoop size follows Difficulty.** Arcade uses a hoop about 40% wider than regulation and Form challenge about 14% wider, which gives the same forgiveness as Classic (roughly ±3% power and ±3° aim in Arcade). Tick **Regulation-size hoop** in Setup for the real 45.7 cm rim. It is much harder.
+- **Practice distances.** The Practice pill (top left) switches between Free throw (4.57 m / 15 ft), Mid-range (5.80 m) and Three-point (7.24 m). Farther shots are genuinely harder for the same arm jitter.
+- **Cameras.** First person looks from just behind your shoulders so your forearms and hands rise into view and the head tilts up toward the ball as you load. Behind is an over-the-shoulder camera, and Side is a broadcast view of the whole arc. All three use the same physical release point, so they play identically.
+- **Release card.** After each shot the Release card shows the angle, power (1.00 = a perfect-power shot) and aim that were used.
+- **Same player.** Skin tone and hair style apply to the 3D player. The shooting arm setting decides which arm shoots, and the aim ring on the backboard works as in Classic's Behind view.
+- **Graphics quality** (Setup): High, Balanced (default) or Performance (no shadows). Lower it if the frame rate drops, especially on an iPad.
+- **Nothing to download.** Every texture and model is generated in code. Three.js 0.170.0 and Rapier 0.17.3 load from `cdn.jsdelivr.net` the first time you use 3D (hovering the 3D button starts the download), so Classic users never pay for them.
+- **Requirements.** 3D needs WebGL 2. If it is missing, or the libraries cannot load, the game says why and stays in Classic. Classic is unchanged.
 
-Each attempt includes timestamp, arm, mode, release angle, estimated power, load elbow angle, lateral aim offset, elbow angle, wrist speed, and result. A shot that bounces out is saved as a miss.
+## Deploy updates
 
-## GitHub Pages deployment
+In GitHub, open the `aaron-ragsdale/shotmaker` repository, replace the **root** `index.html` and `README.md` with the two files in this archive, and commit to `main`. GitHub Pages serves the `index.html` at the repository root (assuming Pages is configured for that branch/root). Reload the published URL after deployment.
 
-Upload `index.html` and `README.md` to the repository root of `aaron-ragsdale/shotmaker` on the published branch. The game is at https://aaron-ragsdale.github.io/shotmaker/ . No localhost server, Python, or API key is required.
+## How it works
 
-## Troubleshooting
+- MediaPipe Pose Landmarker Lite supplies 33 body landmarks. The game tracks the shooting-side shoulder, elbow, and wrist.
+- A slight elbow bend loads the shot. Release is detected when the wrist rises fast enough and the elbow extends; both are scaled by shoulder width, so distance from the camera matters little. Low, Normal and High sensitivity change those thresholds.
+- Power comes from effort: how deep the load was plus how hard the wrist flicks. A slight move is a short shot, a committed bend and flick reaches the hoop, and a hard one goes long. **Shot strength** in Setup scales every shot (50% to 150%). Lower it if shots run long, raise it if they fall short; after two shots in a row miss the same way, the game suggests which way to adjust it. Release angle comes from the forearm's tilt plus a wrist-bend cue from the hand points. Launch speed is calibrated so 100% power at 55° is a perfect shot, and angle and power then change the range independently. Estimated release angle and strength control a simulated ball trajectory. This is an arcade approximation, not a physical measurement of an actual ball.
+- The on-court player uses a basketball shooting form: when your arm loads, the player bends the knees and lifts the ball to a set point above the forehead; when you release, the legs and arm drive up, the ball leaves the fingertips at the top of a small jump, and the wrist snaps into a follow-through.
+- Exponential smoothing reduces landmark jitter; the tracking selector adjusts the pose inference interval.
+- A made shot occurs when the descending ball crosses the simulated rim scoring window. The ball bounces off the backboard, and a ball that banks back into the window counts.
+- Behind view uses the same physics as Side view plus a left-right axis. Aim blends forearm direction, upper-arm direction, the hand points, and sideways wrist motion, so a small arm lean steers the ball. Difficulty sets the aim sensitivity and the size of the hoop window (Arcade 34, Form challenge 25). A small side-trajectory inset shows the arc plus a top-down aim map; hide it in **Setup**. **Demo left** and **Demo right** in **Setup** test the ball direction. Aim comes from where your wrist sits left or right of your shoulder at release; power still comes from arm extension and upward wrist speed, since a camera facing you cannot measure forward push.
+- The ball can hit the rim ring and bounce, so rim-outs and rattle-ins both happen in either view.
+- The dotted target arc shows a medium-high shot that drops into the hoop at full power. Hide it in **Setup** once you have the feel.
+- **Finger tracking (optional second model).** The Hand Landmarker refines a shot during the short release animation; the pose model always decides when you shoot. It only runs while you are loaded, so it costs no frame rate the rest of the time. A flick is judged against *your own usual flick* (learned over the session), so a typical shot keeps its pose-based power whether or not the model sees your hand well; only a clearly stronger or weaker flick nudges distance (about ±16%), and only a clear sideways finger drift nudges aim (at most a few degrees). **Hand search** looks in a window around your wrist instead of the whole frame, which makes small, distant hands much easier to detect; switch to Full frame if your hand is lost when your arm is high.
+- **Player look.** Pick a skin tone and hair style in Setup. They are remembered, and apply to the player in Side view and to your hands in Behind view. Dark and light tones get an edge (a light rim or a soft halo) so they stay visible against the court.
+- CSV export includes shot results, movement metrics, and (when the hand model is on) the finger flick, your usual flick, the finger-adjusted power and the final aim in degrees.
 
-- If shots are hard to trigger, choose High sensitivity and keep the entire shooting arm visible.
-- If the hand model is slow or fails to initialize, disable **Hand tracking** and re-enable the camera; the pose-based shooting mechanic still works.
-- If you don't see left/right aim, move your palm intentionally to either side while the arm extends and watch the live AIM readout. Ensure the correct shooting arm is selected.
-- Model files load from `cdn.jsdelivr.net` and `storage.googleapis.com`. The browser needs internet access for the runtime/model files.
-- If the browser reports CSP `unsafe-eval`, check the exact script/extension named in the Console rather than blindly enabling it.
+## MediaPipe / CSP troubleshooting
+
+- This version uses the same MediaPipe browser import as the working REACH! game: `@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs`, and its matching `/wasm` directory.
+- If you still see an `unsafe-eval` or `script-src` error, open Chrome DevTools > Console and identify the exact script URL and CSP directive in the error. An `unsafe-eval` violation is not automatically caused by ShotLab's own source; it can be generated inside a dependency or by a browser extension. Do not broadly enable `unsafe-eval` without identifying the source.
+- If the camera fails, grant camera permission for the HTTPS GitHub Pages URL.
+- If the model fails, check that `cdn.jsdelivr.net` and `storage.googleapis.com` are accessible.
+- If 3D mode will not start, it needs WebGL 2 and access to `cdn.jsdelivr.net` (Three.js and Rapier). Rapier is WebAssembly: if a strict Content-Security-Policy blocks it you will see a `wasm-unsafe-eval` message in the console. GitHub Pages does not set one by default.
+- Display fonts load from `fonts.googleapis.com`. If they are blocked the game still works and falls back to system fonts.
+- Camera capture is requested at 640×480, which the trigger thresholds were tuned on.
+- If your arm isn't visible, improve lighting or change position. If inference is slow, use Smooth mode or try CPU.
 
 ## Privacy and limitations
 
-Camera frames and MediaPipe inference stay in the browser; the app does not upload video. A single RGB camera only estimates 2D projected alignment and does not measure the physical basketball, actual release direction, wrist spin, or validated shooting biomechanics. Hand occlusion, camera position, and perspective affect the alignment estimate.
-
-## Hand landmarks and left/right aiming (visual fix)
-
-- The camera overlay now renders the full **21-point MediaPipe hand skeleton**, with finger connections, when the selected shooting hand is detected. A **Hand landmarks** readout reports whether any hands were detected. If the hand cannot be detected, the shooting game continues with pose-wrist tracking.
-- The **Horizontal aim** readout now remains numeric instead of being replaced with a generic difficulty label.
-- A dashed **aim projection and target marker** show the intended left/right placement directly over the POV hoop while you are loading a shot.
-- The side trajectory remains an elevation/profile view. A small **top-down aim strip** at the bottom of that panel separately shows horizontal deviation. The main POV ball also shifts visibly to the left or right.
-- Use **Demo Center**, **Demo Left**, and **Demo Right** to verify the three trajectories before testing live gestures. These demos do not require a camera.
-- In Arcade mode, aim is forgiving. In Form Challenge, arm lean and sideways hand travel have a stronger effect. The left/right estimation is a game mechanic rather than a validated measure of shooting form.
+Camera frames are analyzed by MediaPipe locally in the browser. This application does not upload video. Model and runtime assets are fetched from public hosting. The game doesn't track a real ball, ball spin, or precise 3D release velocity.
